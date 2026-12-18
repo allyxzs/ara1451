@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARA 1451 · Jupiter Moons Tracker</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(1000px 600px at 80% -10%,#fdba7422,transparent),#07090f;color:#eef2f7}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 18px 44px}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start;justify-content:space-between}
+h1{font-size:clamp(30px,5vw,52px);margin:4px 0;letter-spacing:-.02em}h1 .num{color:#fdba74}
+.slogan{color:#aeb9c8;font-size:18px;margin:0;max-width:640px}
+.langs{display:flex;gap:6px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);padding:5px;border-radius:999px}
+.langs button{border:0;background:transparent;color:#cbd5e1;padding:7px 14px;border-radius:999px;cursor:pointer;font-weight:700}
+.langs button.on{background:#fdba74;color:#111827}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:22px}
+.card,.stage{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.13);border-radius:24px;padding:22px;backdrop-filter:blur(10px)}
+.stage-cap{position:absolute;left:18px;bottom:14px;color:#fdba74;font-weight:800;font-size:20px}
+.lineup-stage{min-height:260px;grid-column:1/-1}.line{position:absolute;left:4%;right:4%;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(253,186,116,.6),transparent)}.jupiter{position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px;border-radius:50%;background:repeating-linear-gradient(180deg,#f5deb3 0 12px,#d9a066 12px 22px,#f0e0c0 22px 34px,#c47f4a 34px 44px,#e8cfa8 44px 60px);box-shadow:0 0 60px rgba(253,186,116,.35)}.moon{position:absolute;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#fdba74 65%,#9a3412);transition:left .6s}
+label{display:block;margin:12px 0;color:#cbd5e1;font-size:14px}input,select{display:block;width:100%;margin-top:6px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:#0b101c;color:#fff;font-size:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{border:0;border-radius:999px;padding:12px 22px;font-weight:800;cursor:pointer;background:linear-gradient(90deg,#fdba74,#fb923c);color:#111827}
+.btn.ghost{background:rgba(255,255,255,.08);color:#e2e8f0;border:1px solid rgba(255,255,255,.16)}
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:14px}
+.row{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px}
+.row small{color:#94a3b8;display:block}.row b{font-size:26px;color:#fdba74;word-break:break-word}
+.verdict{margin-top:16px;padding:14px 16px;border-left:4px solid #fdba74;background:rgba(255,255,255,.05);border-radius:0 14px 14px 0;font-size:17px}
+.note{color:#94a3b8;line-height:1.55}footer{color:#64748b;margin-top:22px;font-size:14px}
+</style></head><body><div class="wrap">
+<header><div><h1><span class="num">ARA 1451</span> · <span data-i18n="name"></span></h1><p class="slogan" data-i18n="slogan"></p></div>
+<nav class="langs" aria-label="Language"><button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="es">ES</button></nav></header>
+<div class="grid"><section class="stage lineup-stage"><div class="line"></div><div class="jupiter"></div><span class="moon" id="m0"></span><span class="moon" id="m1"></span><span class="moon" id="m2"></span><span class="moon" id="m3"></span><div class="stage-cap" id="heroCap">Io · Europa · Ganymede · Callisto</div></section>
+<section class="card"><h2 data-i18n="inputsTitle"></h2><label><span data-i18n="in_datetime"></span><input id="in_datetime" type="text" value="2026-12-18T21:00"></label><label><span data-i18n="in_distance_au"></span><input id="in_distance_au" type="number" value="4.9" step="any"></label>
+<div class="btns"><button class="btn" id="runBtn" data-i18n="run"></button><button class="btn ghost" id="demoBtn" data-i18n="demo"></button></div>
+<p class="note" data-i18n="about"></p><p class="note" data-i18n="note"></p></section>
+<section class="card" style="grid-column:1/-1"><h2 data-i18n="results"></h2><div class="rows" id="rows"></div><div class="verdict" id="verdict"></div></section>
+</div><footer><span data-i18n="localNote"></span> · 127.0.0.1:14510</footer></div>
+<script>
+const I18N = {"en": {"title": "ARA 1451 · Jupiter Moons Tracker", "name": "Jupiter Moons Tracker", "slogan": "Io, Europa, Ganymede and Callisto, lined up on one string.", "about": "Galileo saw four stars that would not sit still. This tracker propagates the Galilean moons on their near-circular orbits from a fixed reference epoch and shows where each one sits beside Jupiter's disc — east or west, in transit, or hidden behind the planet — with the apparent span of the whole line-up.", "note": "Circular-orbit approximation from a fixed epoch: the pattern and rhythm are right, exact positions drift over months. For telescope pointing, check a real ephemeris.", "run": "Run", "demo": "Load demo", "results": "Results", "inputsTitle": "Inputs", "localNote": "Runs 100% locally. No data leaves this machine.", "loading": "Computing…", "error": "Could not compute — check the inputs.", "in_datetime": "Date & time (UTC)", "in_distance_au": "Distance to Jupiter (AU)", "f_io_x": "Io position (+east/−west)", "f_europa_x": "Europa position", "f_ganymede_x": "Ganymede position", "f_callisto_x": "Callisto position", "f_in_transit": "Moons in transit", "f_occulted": "Moons occulted", "f_span_arcmin": "Line-up span", "v_quiet": "A quiet line-up: all four moons clear of the disc.", "v_busy": "Something is crossing or hiding behind Jupiter right now."}, "pt": {"title": "ARA 1451 · Rastreador das Luas de Júpiter", "name": "Rastreador das Luas de Júpiter", "slogan": "Io, Europa, Ganimedes e Calisto, enfileiradas num mesmo fio.", "about": "Galileu viu quatro estrelas que não ficavam paradas. Este rastreador propaga as luas galileanas em suas órbitas quase circulares a partir de uma época de referência fixa e mostra onde cada uma está ao lado do disco de Júpiter — a leste ou oeste, em trânsito ou escondida atrás do planeta — com a extensão aparente de toda a fila.", "note": "Aproximação de órbitas circulares a partir de uma época fixa: o padrão e o ritmo estão certos, as posições exatas derivam ao longo dos meses. Para apontar o telescópio, confira uma efeméride real.", "run": "Executar", "demo": "Carregar demo", "results": "Resultados", "inputsTitle": "Entradas", "localNote": "Roda 100% localmente. Nenhum dado sai desta máquina.", "loading": "Calculando…", "error": "Não foi possível calcular — confira as entradas.", "in_datetime": "Data e hora (UTC)", "in_distance_au": "Distância até Júpiter (UA)", "f_io_x": "Posição de Io (+leste/−oeste)", "f_europa_x": "Posição de Europa", "f_ganymede_x": "Posição de Ganimedes", "f_callisto_x": "Posição de Calisto", "f_in_transit": "Luas em trânsito", "f_occulted": "Luas ocultadas", "f_span_arcmin": "Extensão da fila", "v_quiet": "Uma fila tranquila: as quatro luas livres do disco.", "v_busy": "Algo está cruzando ou se escondendo atrás de Júpiter agora."}, "es": {"title": "ARA 1451 · Rastreador de las Lunas de Júpiter", "name": "Rastreador de las Lunas de Júpiter", "slogan": "Ío, Europa, Ganímedes y Calisto, alineadas en un mismo hilo.", "about": "Galileo vio cuatro estrellas que no se quedaban quietas. Este rastreador propaga las lunas galileanas en sus órbitas casi circulares desde una época de referencia fija y muestra dónde está cada una junto al disco de Júpiter —al este u oeste, en tránsito u oculta tras el planeta— con la extensión aparente de toda la fila.", "note": "Aproximación de órbitas circulares desde una época fija: el patrón y el ritmo son correctos, las posiciones exactas derivan con los meses. Para apuntar el telescopio, consulta una efeméride real.", "run": "Ejecutar", "demo": "Cargar demo", "results": "Resultados", "inputsTitle": "Entradas", "localNote": "Funciona 100% localmente. Ningún dato sale de esta máquina.", "loading": "Calculando…", "error": "No se pudo calcular: revisa las entradas.", "in_datetime": "Fecha y hora (UTC)", "in_distance_au": "Distancia a Júpiter (UA)", "f_io_x": "Posición de Ío (+este/−oeste)", "f_europa_x": "Posición de Europa", "f_ganymede_x": "Posición de Ganímedes", "f_callisto_x": "Posición de Calisto", "f_in_transit": "Lunas en tránsito", "f_occulted": "Lunas ocultadas", "f_span_arcmin": "Extensión de la fila", "v_quiet": "Una fila tranquila: las cuatro lunas libres del disco.", "v_busy": "Algo está cruzando u ocultándose tras Júpiter ahora."}};
+const FIELDS = [["io_x", "Rj"], ["europa_x", "Rj"], ["ganymede_x", "Rj"], ["callisto_x", "Rj"], ["in_transit", ""], ["occulted", ""], ["span_arcmin", "\u2032"]]; const INPUTS = [["datetime", "text"], ["distance_au", "number"]]; const API = "/api/track";
+let lang = localStorage.getItem("ara1451-lang") || "en"; if(!I18N[lang]) lang="en";
+let last = null;
+function t(k){return I18N[lang][k]||k}
+function applyLang(){document.documentElement.lang = lang==="pt"?"pt-BR":lang; document.title=t("title");
+ document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=t(e.dataset.i18n));
+ document.querySelectorAll(".langs button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
+ if(last) render(last);}
+document.querySelectorAll(".langs button").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem("ara1451-lang",lang);applyLang();});
+function fmt(v){return typeof v==="number"?(Math.round(v*100)/100).toLocaleString(lang==="en"?"en-US":lang==="pt"?"pt-BR":"es-ES"):String(v??"—")}
+function render(r){last=r;const rows=document.getElementById("rows");rows.innerHTML="";
+ FIELDS.forEach(([k,unit])=>{const d=document.createElement("div");d.className="row";
+  d.innerHTML="<small></small><b></b>";d.querySelector("small").textContent=t("f_"+k);
+  d.querySelector("b").textContent=fmt(r[k])+(unit?" "+unit:"");rows.appendChild(d);});
+ document.getElementById("verdict").textContent=t("v_"+(r.verdict||""));
+ const dot=document.getElementById("heroDot"),cap=document.getElementById("heroCap"); ["io_x","europa_x","ganymede_x","callisto_x"].forEach((k,i)=>{const m=document.getElementById("m"+i);m.style.left=(50+(r[k]||0)/28*46)+"%";});cap.textContent=(r.span_arcmin??"—")+"′"; }
+async function loadDemo(){const r=await fetch("/api/demo");render(await r.json());}
+async function run(){const body={};INPUTS.forEach(([k,typ])=>{const v=document.getElementById("in_"+k).value;body[k]=typ==="number"?parseFloat(v):v;});
+ try{const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+ if(!r.ok) throw 0; render(await r.json());}catch(e){document.getElementById("verdict").textContent=t("error");}}
+document.getElementById("demoBtn").onclick=loadDemo; document.getElementById("runBtn").onclick=run;
+const slider=document.getElementById("yearSlider");
+if(slider) slider.oninput=()=>{const y=parseFloat(slider.value);const tilt=26.73*Math.sin(2*Math.PI*(y-2025.25)/29.447);
+ document.getElementById("rings").style.transform="scaleY("+Math.max(.03,Math.abs(Math.sin(tilt*Math.PI/180)))+")";
+ document.getElementById("heroCap").textContent=y.toFixed(1)+" · "+tilt.toFixed(1)+"°";};
+applyLang(); loadDemo();
+</script></body></html>
